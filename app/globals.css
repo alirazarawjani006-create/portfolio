@@ -393,6 +393,13 @@ input, textarea { font: inherit; color: inherit; }
 .brand-row::before { content: ""; position: absolute; inset: 0 calc(var(--gutter) * -1); background: var(--bg-2); opacity: 0; transition: opacity .4s; z-index: -1; }
 .brand-row:hover::before { opacity: 1; }
 .brand-row.is-hidden { display: none; }
+/* accent rule draws across the row on hover */
+.brand-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .8s var(--ease); }
+.brand-row:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+/* variable-weight ripple letters */
+.brand-row__name .char { display: inline-block; transition: font-weight .35s var(--ease), translate .35s var(--ease), color .35s; }
+/* brand name flying into the case title */
+.case-fly { position: fixed; z-index: 125; margin: 0; pointer-events: none; white-space: nowrap; transform-origin: 0 0; font-family: var(--f-display); font-weight: 500; line-height: 1; letter-spacing: -.055em; color: var(--accent); will-change: transform; }
 .brand-row__no { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
 .brand-row__name { font-size: clamp(30px, 4.6vw, 72px); font-weight: 500; letter-spacing: -.055em; line-height: 1; transition: transform .7s var(--ease), color .4s; }
 .brand-row:hover .brand-row__name { transform: translateX(18px); color: var(--accent); }
