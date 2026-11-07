@@ -234,7 +234,7 @@ export default function AboutPage() {
                 const b = byId[id], it = pick(b, 1);
                 if (!b || !it) return null;
                 return (
-                  <a key={id} className="feat" href={`work.html#${id}`} data-cursor="Open" data-label={b.name}>
+                  <a key={id} className="feat" href={`work.html#${id}`} data-cursor="Open" data-label={b.name} data-dims={`${it.w} × ${it.h}`}>
                     <span className="feat__no mono">{pad(i + 1)} / {b.tags[0]}</span>
                     <div className="feat__img"><img src={it.thumb} alt={`${b.name} — ${b.industry}`} loading="lazy" /></div>
                     <div className="feat__meta"><h3>{b.name}</h3><span className="mono muted">{b.industry}</span></div>

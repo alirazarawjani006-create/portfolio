@@ -351,6 +351,15 @@ input, textarea { font: inherit; color: inherit; }
 .feat__meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; gap: 12px; }
 .feat__meta h3 { font-size: clamp(22px, 2.2vw, 32px); font-weight: 500; letter-spacing: -.03em; }
 .feat__no { position: absolute; left: 14px; top: 14px; z-index: 2; background: rgba(10, 10, 11, .7); backdrop-filter: blur(8px); padding: 4px 8px; border-radius: 3px; }
+/* selection box that follows the centred card */
+.hscroll__track { position: relative; padding-top: 36px; } /* room for the W × H tag above the card */
+.feat-sel { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease); }
+.feat-sel.is-on { opacity: 1; }
+.feat-sel .sel__box { inset: -7px; }
+.feat-sel .sel__dims { bottom: auto; top: -30px; }
+.feat:not(.feat--end) { transition: opacity .6s var(--ease), filter .6s var(--ease); }
+.hscroll__track:has(.is-sel) .feat:not(.feat--end):not(.is-sel) { opacity: .45; filter: saturate(.3); }
+.hscroll__track:has(.is-sel) .feat:not(.feat--end):not(.is-sel):hover { opacity: 1; filter: none; }
 .feat--end { display: grid; place-items: center; width: clamp(260px, 26vw, 400px); }
 .feat--end a { display: grid; place-items: center; gap: 18px; aspect-ratio: 1; width: 100%; border: 1px dashed var(--line-2); border-radius: 50%; text-align: center; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -.04em; transition: background .6s var(--ease), color .4s, border-color .4s; }
 .feat--end a:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
