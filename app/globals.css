@@ -591,14 +591,6 @@ a:hover .dstar, .dstar:hover { animation-duration: 1.2s; }
 .btn[hidden] { display: none; }
 @media (hover: none) { .toolkit__hint { display: none; } }
 
-/* ---------- Pen-tool trail (hero) ---------- */
-.pen-trail { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
-.pen-trail__path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
-.pen-trail__rubber { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 4; opacity: .55; }
-.pen-trail__handles line { stroke: var(--fg-2); stroke-width: 1; opacity: .7; }
-.pen-trail__handles circle { fill: var(--bg); stroke: var(--fg-2); stroke-width: 1.2; }
-.pen-trail__anchor { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
-
 /* ---------- Smart guides (section headings) ---------- */
 .section-head { position: relative; }
 .guides { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
