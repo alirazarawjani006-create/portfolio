@@ -1,12 +1,14 @@
 import { WORK } from "../../lib/work-data";
 import { pad, TAGS, TOTAL, BRANDS } from "../../lib/helpers";
 import { Icon, Curtain, Nav, LayerTag, RoundCta, ContactLinks, FooterBottom } from "../../components/Chrome";
+import { seo } from "../../lib/seo";
 import PageScripts from "../../components/PageScripts";
 
-export const metadata = {
+export const metadata = seo({
+  path: "/work.html",
   title: "Work — Ali Raza",
   description: `Selected work by Ali Raza — brand identities, social media campaigns, web graphics, print and video for ${BRANDS} brands.`,
-};
+});
 
 export default function WorkPage() {
   return (

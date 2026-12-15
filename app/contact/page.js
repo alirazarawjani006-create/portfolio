@@ -1,12 +1,14 @@
 import { Fragment } from "react";
 import { Icon, Curtain, Nav, LayerTag, RoundCta, FooterBottom } from "../../components/Chrome";
+import { seo } from "../../lib/seo";
 import PageScripts from "../../components/PageScripts";
 import { BRANDS } from "../../lib/helpers";
 
-export const metadata = {
+export const metadata = seo({
+  path: "/contact.html",
   title: "Contact — Ali Raza",
   description: "Get in touch with Ali Raza — graphic designer, digital marketer and video editor based in Karachi.",
-};
+});
 
 const MARQUEE = ["Brand identity", "Social media", "Reels & video", "Website graphics", "Print & packaging", "Campaigns"];
 const NEEDS = ["Brand identity", "Social media", "Video editing", "Website graphics", "Print", "Something else"];
@@ -103,8 +105,11 @@ export default function ContactPage() {
               <span className="field__err">A few words about the project, please.</span>
             </div>
             <div className="form__foot">
-              <p className="form__note">Sending opens your email app with everything filled in — nothing is stored on this site.</p>
-              <button className="btn btn--solid" type="submit" data-magnetic="0.25">Send message <Icon id="arrow" /></button>
+              <p className="form__note">Send it on WhatsApp or by email: your message opens ready to go, nothing is stored on this site.</p>
+              <div className="form__btns">
+                <button className="btn btn--ghost" type="button" id="send-wa" data-magnetic="0.25">WhatsApp <Icon id="wa" /></button>
+                <button className="btn btn--solid" type="submit" data-magnetic="0.25">Email <Icon id="arrow" /></button>
+              </div>
             </div>
           </form>
         </section>

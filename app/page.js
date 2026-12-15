@@ -1,13 +1,15 @@
 import { WORK } from "../lib/work-data";
 import { byId, pick, ratio, pad, HERO_BOARDS, BOARD_DEPTH, FEATURED, BRANDS } from "../lib/helpers";
 import { Icon, Curtain, Nav, LayerTag, RoundCta, ContactLinks, FooterBottom } from "../components/Chrome";
+import { seo } from "../lib/seo";
 import PageScripts from "../components/PageScripts";
 import { Toolkit } from "../components/Tools";
 
-export const metadata = {
+export const metadata = seo({
+  path: "/",
   title: "Ali Raza — Graphic Designer",
   description: `Ali Raza — Karachi-based graphic designer, digital marketer and video editor. Brand identities, social campaigns, web graphics and reels for ${BRANDS} brands.`,
-};
+});
 
 const SERVICES = [
   { peek: "four-secure", title: "Graphic Design", icon: "pen", tools: ["Photoshop", "Illustrator", "Branding", "Print"],
