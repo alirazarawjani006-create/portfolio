@@ -83,6 +83,7 @@ export default function WorkPage() {
             </dl>
           </div>
         </div>
+        <section className="vh" id="case-versions" hidden data-nostar></section>
         <div className="masonry" id="case-grid"></div>
         <button className="case__next" id="case-next"><span><span className="mono muted">Next brand</span><strong></strong></span><span className="round-cta" style={{ width: 110, fontSize: 13 }}>Next →</span></button>
       </div>

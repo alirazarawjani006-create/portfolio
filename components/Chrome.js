@@ -104,6 +104,7 @@ export function FooterBottom({ children }) {
     <div className="footer__bottom mono">
       <span>© <span data-year>2026</span> Ali Raza</span>
       <span>Karachi, Pakistan</span>
+      <button type="button" className="undo-hint" data-undo>Psst… try Ctrl+Z</button>
       {children}
     </div>
   );

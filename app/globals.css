@@ -677,3 +677,77 @@ a:hover .dstar, .dstar:hover { animation-duration: 1.2s; }
   .channel > .mono { grid-column: 1 / -1; }
   .info-cards { grid-template-columns: 1fr; }
 }
+
+/* ---------- Ctrl+Z: undo the website layer by layer ---------- */
+.undo-hint { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; text-transform: inherit; letter-spacing: inherit; }
+.undo-hint:hover { color: var(--accent); }
+
+/* 1 motion: freeze CSS animation and transitions (GSAP is paused from JS) */
+html.u-motion body *:not(.undo-ui, .undo-ui *) { animation-play-state: paused !important; transition: none !important; }
+/* 2 colour: no accent, no colour in pictures */
+html.u-colour { --accent: #8f8c85; --accent-ink: #0a0a0b; }
+html.u-colour img, html.u-colour video, html.u-colour canvas, html.u-colour svg:not(.undo-ui *) { filter: grayscale(1) !important; }
+/* 3 typography: back to the browser's default font */
+html.u-type body *:not(.undo-ui, .undo-ui *) { font-family: "Times New Roman", Times, serif !important; font-style: normal !important; letter-spacing: normal !important; font-variation-settings: normal !important; }
+/* 4 images: wireframe placeholders */
+html.u-img img:not(.undo-ui *) { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect width='100' height='100' fill='%2318181b'/%3E%3Cpath d='M0 0L100 100M100 0L0 100' stroke='%2377756f' stroke-width='.6' vector-effect='non-scaling-stroke'/%3E%3Crect x='.5' y='.5' width='99' height='99' fill='none' stroke='%2377756f' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") !important; filter: none !important; }
+html.u-img video { opacity: 0 !important; }
+/* 5 styles: plain wireframe boxes */
+html.u-style body *:not(.undo-ui, .undo-ui *, .cursor, .cursor-ring) {
+  background: transparent !important; box-shadow: none !important; text-shadow: none !important; border-radius: 0 !important;
+  color: #8f8c85 !important; -webkit-text-fill-color: currentColor !important; border-color: rgba(237, 234, 227, .22) !important;
+  outline: 1px dashed rgba(237, 234, 227, .12) !important; outline-offset: -1px;
+}
+html.u-style .grain, html.u-style .dotgrid { display: none !important; }
+/* 6 content: an empty artboard */
+html.u-blank body > *:not(.undo-ui, .cursor, .cursor-ring) { visibility: hidden !important; }
+.undo-empty { display: none; position: fixed; inset: 12vh 10vw; z-index: 170; border: 1px dashed var(--line-2); place-content: center; text-align: center; gap: 12px; font-family: var(--f-mono); color: var(--muted); font-size: 13px; }
+html.u-blank .undo-empty { display: grid; }
+.undo-empty p:first-of-type { font-family: var(--f-display); font-size: clamp(28px, 4vw, 48px); color: var(--fg); letter-spacing: -.03em; }
+.undo-empty__tag { position: absolute; left: -1px; top: -26px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.undo-empty button { font: inherit; color: var(--fg); background: none; border: 0; border-bottom: 1px solid var(--accent); cursor: pointer; padding: 0; }
+
+/* History panel */
+.undo-panel {
+  position: fixed; right: 20px; bottom: 20px; z-index: 190; width: 230px; background: #141416; border: 1px solid var(--line-2); border-radius: 8px;
+  font-family: var(--f-mono); font-size: 12px; color: var(--fg-2); box-shadow: 0 24px 60px -20px #000;
+  opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .35s var(--ease), transform .45s var(--ease);
+}
+.undo-panel.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.undo-panel.is-nudge { animation: undo-nudge .4s; }
+@keyframes undo-nudge { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.undo-panel__head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: .1em; font-size: 11px; color: var(--fg); }
+.undo-panel__head button { width: 26px; height: 26px; margin-left: 4px; border-radius: 5px; border: 1px solid var(--line-2); background: none; color: var(--fg); cursor: pointer; font-size: 14px; }
+.undo-panel__head button:hover { border-color: #ff5a1f; color: #ff5a1f; }
+.undo-panel ol { list-style: none; padding: 6px; }
+.undo-panel li button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 7px 8px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+.undo-panel li button:hover { background: rgba(237, 234, 227, .06); }
+.undo-panel li i { width: 8px; height: 8px; border-radius: 2px; border: 1px solid currentColor; flex: none; }
+.undo-panel li.is-cur button { background: rgba(255, 90, 31, .14); color: #ff5a1f; }
+.undo-panel li.is-cur i { background: #ff5a1f; border-color: #ff5a1f; }
+.undo-panel li.is-undone button { opacity: .35; }
+.undo-panel__foot { padding: 8px 12px 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+@media (max-width: 600px) { .undo-panel { right: 12px; left: 12px; bottom: 12px; width: auto; } .undo-panel ol { display: flex; flex-wrap: wrap; } .undo-panel li { flex: 1 1 33%; } .undo-panel__foot { display: none; } }
+
+/* ---------- Version history (logo brands, inside the case) ---------- */
+.vh { margin: 0 var(--gutter) clamp(40px, 6vw, 80px); border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); overflow: hidden; }
+.vh__bar { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--fg); }
+.vh__now { color: var(--accent); margin-right: auto; }
+.vh__play { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--fg-2); background: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.vh__play:hover { border-color: var(--accent); color: var(--accent); }
+.vh__stage { position: relative; height: clamp(220px, 32vw, 440px); background: #efede7; overflow: hidden; }
+.vh__stage img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; opacity: 0; will-change: opacity, transform; }
+.vh__track { position: relative; padding: 18px 16px 16px; }
+.vh__ticks { position: relative; display: flex; justify-content: space-between; }
+.vh__ticks::before, .vh__ticks::after { content: ""; position: absolute; left: 4px; right: 4px; top: 4px; height: 1px; background: var(--line-2); }
+.vh__ticks::after { right: auto; width: calc((100% - 8px) * var(--p, 0)); background: var(--accent); }
+.vh__ticks button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 0; white-space: nowrap; background: none; border: 0; padding: 0; color: var(--muted); font-size: 11px; cursor: pointer; transition: color .2s; }
+.vh__ticks button:first-child { align-items: flex-start; } .vh__ticks button:last-child { align-items: flex-end; }
+.vh__ticks i { width: 9px; height: 9px; border: 1.5px solid var(--line-2); background: var(--bg-2); transform: rotate(45deg); transition: background .2s, border-color .2s; }
+.vh__ticks button.is-past i { border-color: var(--accent); }
+.vh__ticks button.is-on { color: var(--fg); }
+.vh__ticks button.is-on i { background: var(--accent); border-color: var(--accent); }
+.vh__ticks button:last-child { color: var(--fg-2); }
+.vh__track input { position: absolute; left: 12px; right: 12px; top: 10px; width: calc(100% - 24px); height: 22px; opacity: 0; cursor: ew-resize; margin: 0; }
+.vh__track input:focus-visible { opacity: .4; }
+@media (max-width: 600px) { .vh__ticks button { font-size: 0; } .vh__ticks button.is-on, .vh__ticks button:last-child { font-size: 10px; } }
