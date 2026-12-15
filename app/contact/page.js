@@ -26,7 +26,7 @@ export default function ContactPage() {
 
       <main>
         <section className="contact-hero">
-          <LayerTag className="layer-tag ct-fade" style={{ marginBottom: 28 }}>Artboard 03 — Contact</LayerTag>
+          <LayerTag className="layer-tag ct-fade" style={{ marginBottom: 28 }}>Artboard 04 — Contact</LayerTag>
           <h1 className="contact-hero__title">
             <span className="line-mask"><span className="ct-line">Have a project</span></span>
             <span className="line-mask"><span className="ct-line">in mind? <span className="serif">Let’s talk.</span></span></span>

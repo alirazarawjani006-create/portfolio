@@ -775,3 +775,41 @@ html.u-blank .undo-empty { display: grid; }
   .pm__stage { order: -1; }
   .pm__chips { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ---------- services ---------- */
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); }
+.svc { position: relative; display: flex; flex-direction: column; gap: 18px; padding: clamp(22px, 2.4vw, 32px); border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); transition: border-color .4s var(--ease), transform .5s var(--ease); }
+.svc:hover { border-color: transparent; transform: translateY(-4px); }
+.svc--featured { background: linear-gradient(160deg, rgba(255, 90, 31, .12), transparent 55%), var(--bg-2); border-color: rgba(255, 90, 31, .35); }
+/* Figma selection box that snaps on when you hover a package */
+.svc__corners { position: absolute; inset: -1px; border: 1.5px solid var(--accent); border-radius: 14px; opacity: 0; transform: scale(1.03); transition: opacity .3s, transform .45s var(--ease); pointer-events: none; }
+.svc:hover .svc__corners { opacity: 1; transform: none; }
+.svc__corners i { position: absolute; width: 9px; height: 9px; background: var(--bg); border: 1.5px solid var(--accent); }
+.svc__corners i:nth-child(1) { left: -5px; top: -5px; } .svc__corners i:nth-child(2) { right: -5px; top: -5px; }
+.svc__corners i:nth-child(3) { left: -5px; bottom: -5px; } .svc__corners i:nth-child(4) { right: -5px; bottom: -5px; }
+.svc__top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+.svc__badge { padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+.svc__name { font-size: clamp(28px, 2.6vw, 38px); font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+.svc__for { color: var(--fg-2); margin-top: -8px; }
+.svc__list { list-style: none; display: grid; align-content: start; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); flex: 1; }
+.svc__list li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.4; }
+.svc__list svg { width: 12px; height: 12px; flex: none; margin-top: 4px; color: var(--accent); transition: transform .6s var(--ease); }
+.svc:hover .svc__list svg { transform: rotate(90deg); }
+.svc__work { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.svc__work .mono { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+.svc__work a { color: var(--fg-2); border-bottom: 1px solid var(--line-2); margin-right: 12px; transition: color .2s, border-color .2s; }
+.svc__work a:hover { color: var(--fg); border-color: var(--accent); }
+.svc__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line); }
+.svc__price { font-size: 14px; color: var(--muted); } .svc__price b { color: var(--fg); font-weight: 500; font-size: 18px; }
+.svc__foot .btn { padding: 12px 18px; font-size: 14px; }
+.svc-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.6vw, 22px); counter-reset: s; }
+.svc-steps li { position: relative; padding: 22px 0 0; border-top: 1px solid var(--line-2); display: grid; gap: 10px; }
+.svc-steps li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); }
+.svc-steps h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -.03em; }
+.svc-steps p { color: var(--fg-2); font-size: 15px; }
+.svc-note { margin-top: clamp(32px, 4vw, 56px); color: var(--fg-2); font-size: clamp(16px, 1.4vw, 19px); }
+.svc-note a { color: var(--fg); border-bottom: 1px solid var(--accent); }
+@media (max-width: 1100px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .svc-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) { .svc-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .svc-steps { grid-template-columns: 1fr; } }

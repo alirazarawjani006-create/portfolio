@@ -18,6 +18,7 @@ const nextConfig = {
         { source: "/index.html", destination: "/" },
         { source: "/work.html", destination: "/work" },
         { source: "/contact.html", destination: "/contact" },
+        { source: "/services.html", destination: "/services" },
       ];
     },
   }),

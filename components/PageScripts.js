@@ -5,8 +5,9 @@ import { initCore } from "../lib/core";
 import { initAbout } from "../lib/about";
 import { initWork } from "../lib/work";
 import { initContact } from "../lib/contact";
+import { initServices } from "../lib/services";
 
-const PAGES = { about: initAbout, work: initWork, contact: initContact };
+const PAGES = { about: initAbout, work: initWork, contact: initContact, services: initServices };
 
 export default function PageScripts({ page }) {
   useEffect(() => {

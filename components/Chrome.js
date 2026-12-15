@@ -42,7 +42,7 @@ export function Curtain({ label }) {
   return <div className="curtain" aria-hidden="true"><span className="curtain__label">{label}</span></div>;
 }
 
-const LINKS = [["about", "index.html", "About", "01"], ["work", "work.html", "Work", "02"], ["contact", "contact.html", "Contact", "03"]];
+const LINKS = [["about", "index.html", "About", "01"], ["work", "work.html", "Work", "02"], ["services", "services.html", "Services", "03"], ["contact", "contact.html", "Contact", "04"]];
 
 export function Nav({ active }) {
   return (
