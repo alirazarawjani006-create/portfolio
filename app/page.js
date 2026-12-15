@@ -99,27 +99,31 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* KERNING GAME */}
-        <section className="section wrap kern" id="kern" aria-label="Kerning game">
+        {/* POST MAKER */}
+        <section className="section wrap pm" id="post-maker" aria-label="Post maker">
           <div className="section-head">
-            <h2 className="h2" data-reveal="lines"><span className="line-mask"><span>Mind the</span></span><span className="line-mask"><span className="serif">gap</span></span></h2>
-            <LayerTag>Layer 00 - Kerning game</LayerTag>
+            <h2 className="h2" data-reveal="lines"><span className="line-mask"><span>Make a</span></span><span className="line-mask"><span className="serif">post</span></span></h2>
+            <LayerTag>Layer 00 - Post maker</LayerTag>
           </div>
-          <div className="kern__board" data-reveal="fade">
-            <div className="kern__top mono">
-              <span>Word <b data-k-round="">1/5</b></span>
-              <span className="kern__how">Drag the letters until the spacing feels even</span>
-              <span>Score <b data-k-score="">000</b></span>
+          <div className="pm__app" data-reveal="fade" data-nostar data-own-keys>
+            <div className="pm__side">
+              <div><span className="pm__label mono">Elements</span><div className="pm__chips" data-pm-chips></div></div>
+              <div className="pm__props" data-pm-props></div>
             </div>
-            <div className="kern__bar" aria-hidden="true"><i></i></div>
-            <div className="kern__stage"></div>
-            <div className="kern__foot">
-              <div className="kern__result" aria-live="polite"><b>0</b><span></span></div>
-              <div className="kern__btns">
-                <button type="button" className="btn" data-k-check="" data-magnetic="0.2">Check spacing <Icon id="arrow" /></button>
-                <button type="button" className="btn btn--ghost" data-k-next="" hidden>Next word <Icon id="arrow" /></button>
+            <div className="pm__stage">
+              <div className="pm__board" data-pm-board tabIndex="0" aria-label="Post canvas. Drag elements to move them; arrow keys nudge the selected one.">
+                <canvas role="img" aria-label="Your post"></canvas>
+                <i className="pm__guide pm__guide--v"></i><i className="pm__guide pm__guide--h"></i>
+                <div className="pm__sel" hidden><b></b><span></span><span></span><span></span><span className="pm__h" title="Drag to resize"></span></div>
               </div>
+              <p className="pm__tip mono">Drag to move · corner to resize · edit on the left</p>
             </div>
+            <div className="pm__actions">
+              <button type="button" className="btn" data-pm-shuffle>Shuffle layout</button>
+              <button type="button" className="btn btn--solid" data-pm-download>Download PNG <Icon id="down" /></button>
+              <button type="button" className="btn btn--ghost" data-pm-share>Share <Icon id="wa" /></button>
+            </div>
+            <p className="pm__cta">Want a real one, designed properly? <a href="contact.html">Let’s talk →</a></p>
           </div>
         </section>
 
